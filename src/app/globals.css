@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+:root {
+  --ease-apple-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-apple-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-apple-tactile: cubic-bezier(0.34, 1.35, 0.64, 1);
+
+  --ares-bg: #F5F5F7;
+  --ares-surface: rgba(255, 255, 255, 0.82);
+  --ares-surface-elevated: rgba(255, 255, 255, 0.92);
+  --ares-border: rgba(0, 0, 0, 0.08);
+  --ares-specular: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  --ares-text: #1D1D1F;
+  --ares-muted: #6E6E73;
+
+  --ares-blue: #0071E3;
+  --ares-green: #1E8E3E;
+  --ares-amber: #B25000;
+  --ares-red: #D70015;
+}
+
+[data-theme="dark"] {
+  --ares-bg: #0A0A0C;
+  --ares-surface: rgba(28, 28, 30, 0.78);
+  --ares-surface-elevated: rgba(44, 44, 46, 0.86);
+  --ares-border: rgba(255, 255, 255, 0.10);
+  --ares-specular: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --ares-text: #F5F5F7;
+  --ares-muted: #98989D;
+
+  --ares-blue: #0A84FF;
+  --ares-green: #30D158;
+  --ares-amber: #FF9F0A;
+  --ares-red: #FF453A;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--ares-bg);
+  color: var(--ares-text);
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-mono-tech {
+  font-family: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Translucent macOS Sequoia vibrancy surface */
+.apple-glass {
+  background-color: var(--ares-surface);
+  border-color: var(--ares-border);
+  box-shadow: var(--ares-specular), 0 1px 3px rgba(0, 0, 0, 0.06);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+}
+
+.apple-card-hover {
+  transition: transform 220ms var(--ease-apple-spring), background-color 200ms ease, border-color 200ms ease;
+}
+
+.apple-card-hover:hover {
+  transform: translateY(-1px);
+}
+
+/* Keyframes (GPU-accelerated transform & opacity only) */
+@keyframes apple-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes apple-sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes apple-route-draw {
+  from {
+    stroke-dashoffset: 48;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes apple-hazard-ripple {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+.animate-apple-fade-up {
+  animation: apple-fade-up 280ms var(--ease-apple-sheet) both;
+}
+
+.animate-apple-sheet-in {
+  animation: apple-sheet-in 380ms var(--ease-apple-sheet) both;
+}
+
+.animate-apple-route-draw {
+  animation: apple-route-draw 450ms var(--ease-apple-sheet) both;
+}
+
+.animate-apple-hazard-ripple {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: apple-hazard-ripple 2.4s ease-out infinite;
+}
+
+.apple-vehicle-transition {
+  transition: transform 420ms var(--ease-apple-sheet), stroke 250ms ease;
+}
+
+.apple-pill-tactile {
+  transition: transform 220ms var(--ease-apple-tactile), background-color 200ms ease, border-color 200ms ease;
+}
+
+/* Accessible skip link */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: #0071E3;
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: top 180ms var(--ease-apple-sheet);
+}
+
+.skip-link:focus {
+  top: 16px;
+  outline: 3px solid #0A84FF;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
